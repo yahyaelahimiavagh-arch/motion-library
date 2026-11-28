@@ -359,6 +359,25 @@ $('#rl-all').addEventListener('click', () => { const b = $('#filters .chip[data-
 rBuild(); rSyncPlay(); rUI(); requestAnimationFrame(rTick);
 
 
+/* ---------- theme toggle (same "theme" key as elahimiavagh.com) ---------- */
+(() => {
+  const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+  const cur = () => root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const paint = () => {
+    const light = cur() === 'light', label = light ? 'Switch to dark theme' : 'Switch to light theme';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { if (!b.querySelector('[data-theme-label]')) b.setAttribute('aria-label', label); b.setAttribute('aria-pressed', light ? 'true' : 'false') });
+    document.querySelectorAll('[data-theme-label]').forEach(n => { n.textContent = label });
+    if (meta) meta.setAttribute('content', light ? '#f5f6fb' : '#070b13');
+  };
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
+    const next = cur() === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next) } catch (e) {}
+    paint();
+  }));
+  paint();
+})();
+
 /* ---------- site menu drawer ---------- */
 const drawer = $('#drawer'), menuBtn = $('#menu-btn'), htmlEl = document.documentElement;
 function openDrawer() {
